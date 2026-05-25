@@ -3,6 +3,9 @@ import { authService } from '~/modules/auth/auth.service'
 import type { User } from '~/modules/auth/auth.types'
 import { useDashboardStore } from '~/stores/dashboard.store'
 
+// Module-level refresh lock so concurrent 401s share one refresh attempt
+let _refreshPromise: Promise<boolean> | null = null
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: null as User | null,
@@ -53,6 +56,10 @@ export const useAuthStore = defineStore('auth', {
         
         if (typeof localStorage !== 'undefined') {
           localStorage.setItem('irip_access_token', token)
+          // Store TTL so plugins/auth.ts can schedule proactive refresh
+          if (response.expires_in) {
+            localStorage.setItem('irip_token_expires_in', String(response.expires_in))
+          }
         }
 
         // Now fetch the user profile since it's not in the login response
@@ -98,6 +105,7 @@ export const useAuthStore = defineStore('auth', {
           localStorage.removeItem('irip_access_token')
           localStorage.removeItem('irip_user_data')
           localStorage.removeItem('irip_auth_user')
+          localStorage.removeItem('irip_token_expires_in')
         }
         
         navigateTo('/')
@@ -188,6 +196,46 @@ export const useAuthStore = defineStore('auth', {
         }
       }
       await this.fetchUser()
+    },
+
+    /**
+     * Attempts to silently refresh the JWT using the current token.
+     * Returns true if a new token was obtained, false otherwise.
+     * Uses a module-level promise lock so concurrent 401s share one refresh.
+     */
+    async refreshToken(): Promise<boolean> {
+      if (_refreshPromise) return _refreshPromise
+
+      _refreshPromise = (async () => {
+        const tokenCookie = useCookie('irip_access_token')
+        const currentToken = tokenCookie.value
+          ?? (typeof localStorage !== 'undefined' ? localStorage.getItem('irip_access_token') : null)
+
+        if (!currentToken) return false
+
+        try {
+          const response = await authService.refreshToken(currentToken)
+          const newToken = response.access_token
+          if (!newToken) return false
+
+          // Persist the new token — cookie max-age aligns with 7-day session
+          const cookie = useCookie('irip_access_token', { maxAge: 60 * 60 * 24 * 7 })
+          cookie.value = newToken
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem('irip_access_token', newToken)
+          }
+
+          console.info('[Auth] Token silently refreshed.')
+          return true
+        } catch (e) {
+          console.warn('[Auth] Token refresh failed — session ended.', e)
+          return false
+        } finally {
+          _refreshPromise = null
+        }
+      })()
+
+      return _refreshPromise
     }
   }
 })
