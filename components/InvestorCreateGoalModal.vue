@@ -221,6 +221,7 @@ import { ref, watch, computed, onMounted } from 'vue'
 import { Dialog, DialogPanel, DialogTitle, TransitionChild, TransitionRoot } from '@headlessui/vue'
 import { ArrowLongRightIcon, XMarkIcon, CalendarIcon } from '@heroicons/vue/24/outline'
 import { useInvestorStore } from '~/stores/investor.store'
+import { calculateOverallScore } from '~/utils/helpers'
 
 const investorStore = useInvestorStore()
 
@@ -337,7 +338,6 @@ const quickTemplates = computed(() => {
             getGoalName: (smeName: string) => `Mitigate High Risks for ${smeName}`,
             getDescription: (smeName: string) => `Bring early-stage and pre-investment risk areas up to near-ready safe points.`,
             apply: () => {
-                let sum = 0
                 pillarTargets.value.forEach(pt => {
                     const original = sme.pillars.find((p: any) => (p.name || p.pillar_name) === pt.name)
                     const score = original ? original.score : 0
@@ -346,9 +346,8 @@ const quickTemplates = computed(() => {
                     } else {
                         pt.targetScore = score // Keep as is
                     }
-                    sum += pt.targetScore
                 })
-                form.value.targetScore = Math.round(sum / pillarTargets.value.length)
+                form.value.targetScore = calculateOverallScore(pillarTargets.value.map(p => ({ score: p.targetScore, weight: p.weight })))
             }
         })
     }
@@ -363,7 +362,6 @@ const quickTemplates = computed(() => {
             getGoalName: (smeName: string) => `Achieve Investor Readiness`,
             getDescription: (smeName: string) => `Elevate near-ready pillars above the 80-point threshold for full investment readiness.`,
             apply: () => {
-                let sum = 0
                 pillarTargets.value.forEach(pt => {
                     const original = sme.pillars.find((p: any) => (p.name || p.pillar_name) === pt.name)
                     const score = original ? original.score : 0
@@ -372,9 +370,8 @@ const quickTemplates = computed(() => {
                     } else {
                         pt.targetScore = score > 80 ? score : pt.targetScore // Keep as is or existing target
                     }
-                    sum += pt.targetScore
                 })
-                form.value.targetScore = Math.round(sum / pillarTargets.value.length)
+                form.value.targetScore = calculateOverallScore(pillarTargets.value.map(p => ({ score: p.targetScore, weight: p.weight })))
             }
         })
     }
@@ -387,14 +384,12 @@ const quickTemplates = computed(() => {
         getGoalName: (smeName: string) => `Overall Growth & Readiness`,
         getDescription: (smeName: string) => `A balanced goal to improve the overall readiness score across all pillars.`,
         apply: () => {
-            let sum = 0
             pillarTargets.value.forEach(pt => {
                 const original = sme.pillars.find((p: any) => (p.name || p.pillar_name) === pt.name)
                 const score = original ? original.score : 0
                 pt.targetScore = Math.min(100, score + 15) // Blanket +15 boost
-                sum += pt.targetScore
             })
-            form.value.targetScore = Math.round(sum / pillarTargets.value.length)
+            form.value.targetScore = calculateOverallScore(pillarTargets.value.map(p => ({ score: p.targetScore, weight: p.weight })))
         }
     })
 
@@ -408,6 +403,7 @@ const pillarTargets = ref<Array<{
     name: string
     currentScore: number
     targetScore: number
+    weight: number
 }>>([])
 
 const updatePillarsForSme = (sme: any) => {
@@ -418,7 +414,8 @@ const updatePillarsForSme = (sme: any) => {
         return {
             name: p.name || p.pillar_name,
             currentScore: p.score || 0,
-            targetScore
+            targetScore,
+            weight: p.weight || 0
         }
     })
 }
@@ -473,7 +470,7 @@ watch(() => form.value.targetScore, (newVal) => {
     if (isSyncing || pillarTargets.value.length === 0) return
     isSyncing = true
 
-    const currentAvg = pillarTargets.value.reduce((sum, p) => sum + p.targetScore, 0) / pillarTargets.value.length
+    const currentAvg = calculateOverallScore(pillarTargets.value.map(p => ({ score: p.targetScore, weight: p.weight })))
     const diff = newVal - currentAvg
 
     if (Math.abs(diff) >= 0.5) {
@@ -523,8 +520,7 @@ watch(pillarTargets, (newPillars) => {
     if (isSyncing || newPillars.length === 0) return
     isSyncing = true
 
-    const avg = newPillars.reduce((sum, p) => sum + p.targetScore, 0) / newPillars.length
-    form.value.targetScore = Math.max(0, Math.min(100, Math.round(avg)))
+    form.value.targetScore = calculateOverallScore(newPillars.map(p => ({ score: p.targetScore, weight: p.weight })))
 
     setTimeout(() => { isSyncing = false }, 10)
 }, { deep: true })

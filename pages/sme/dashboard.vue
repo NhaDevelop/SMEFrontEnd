@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!loading" class="h-full">
+  <div class="h-full">
     <!-- Admin Dashboard -->
     <AdminDashboard v-if="isAdmin" />
 
@@ -31,7 +31,16 @@
       </header>
       <!-- Main Content -->
       <main class="flex-1 overflow-y-auto custom-scrollbar p-8">
-        <div class="max-w-7xl mx-auto space-y-6">
+        <div v-if="pageLoading" class="max-w-7xl mx-auto space-y-6 animate-pulse">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div v-for="i in 3" :key="i" class="card h-40 bg-gray-100" />
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card h-72 bg-gray-100" />
+            <div class="card h-72 bg-gray-100" />
+          </div>
+        </div>
+        <div v-else class="max-w-7xl mx-auto space-y-6">
           <!-- Top Metrics Row -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Investment Readiness Score -->
@@ -259,7 +268,7 @@ export default {
     })
     const authStore = useAuthStore()
     const dashboardStore = useDashboardStore()
-    const loading = ref(true)
+    const pageLoading = ref(true)
 
     const isAdmin = computed(() => authStore.userRole === 'ADMIN')
     const thresholds = computed(() => dashboardStore.frameworkThresholds.length ? dashboardStore.frameworkThresholds : [
@@ -280,7 +289,7 @@ export default {
           await dashboardStore.fetchDashboardData()
         }
       } finally {
-        loading.value = false
+        pageLoading.value = false
       }
     })
 
@@ -314,7 +323,7 @@ export default {
     })
 
     return {
-      loading,
+      pageLoading,
       isAdmin,
       companyInfo,
       pillars,

@@ -16,19 +16,7 @@ export class AuthRepository {
     await api('/auth/logout', { method: 'POST' })
   }
 
-  async refreshToken(currentToken: string): Promise<AuthResponse> {
-    // Use raw $fetch here — NOT useApi — to avoid the 401 interceptor loop
-    const config = useRuntimeConfig()
-    const response = await $fetch<any>(`${config.public.apiBase}/auth/refresh`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${currentToken}`,
-        'Accept': 'application/json',
-      }
-    })
-    // Unwrap Laravel's { success, data } envelope
-    return (response?.data ?? response) as AuthResponse
-  }
+
 
   async getUser(): Promise<User | null> {
     const api = useApi()

@@ -90,6 +90,7 @@ interface Template {
   questionCount: number
   usageCount: number
   description: string
+  industry?: string
   status?: 'Active' | 'Draft' | 'Archived'
   updatedAt?: string
   updatedBy?: string
@@ -284,7 +285,7 @@ export const useAdminStore = defineStore('admin', {
             admins: this.users.filter((u: any) => u.role === 'ADMIN' || u.role === 'admin').length
           }
         }
-        this.pendingUsers = this.users.filter((u: any) => u.status === 'pending')
+
 
       } catch (err: any) {
         this.error = err.message
@@ -864,33 +865,25 @@ export const useAdminStore = defineStore('admin', {
         }
     },
 
-    async duplicateTemplate(id: string) {
+    async duplicateTemplate(id: string, overrideData?: any) {
         this.loading = true
+        this.error = null
         try {
-            await new Promise(resolve => setTimeout(resolve, 500))
-            const source = this.templates.find(t => t.id === id)
-            if (source) {
-                const newTemplate = {
-                    ...source,
-                    id: `temp_${Date.now()}`,
-                    name: `${source.name} (Copy)`,
-                    status: 'Draft',
-                    version: 'v1.0',
-                    usageCount: 0,
-                    updatedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                    updatedBy: 'You'
-                }
-                this.templates.unshift(newTemplate as any)
-                
-                this.auditLogs.unshift({
-                    id: Date.now(),
-                    admin: 'Current Admin',
-                    action: 'Duplicated Template',
-                    target: source.name,
-                    timestamp: new Date().toLocaleString(),
-                    details: `Created copy of template`
-                })
-            }
+            const service = new AdminService()
+            await service.duplicateTemplate(id, overrideData || {})
+            await this.fetchTemplatesData()
+            
+            this.auditLogs.unshift({
+                id: Date.now(),
+                admin: 'Current Admin',
+                action: 'Duplicated Template',
+                target: `Template ID ${id}`,
+                timestamp: new Date().toLocaleString(),
+                details: `Created copy of template`
+            })
+        } catch (err: any) {
+            this.error = err.message || 'Failed to duplicate template'
+            console.error('Failed to duplicate template', err)
         } finally {
             this.loading = false
         }
@@ -920,33 +913,55 @@ export const useAdminStore = defineStore('admin', {
 
     async createTemplateVersion(id: string, versionData: { version: string, changelog: string }) {
         this.loading = true
+        this.error = null
         try {
-            await new Promise(resolve => setTimeout(resolve, 500))
             const source = this.templates.find(t => t.id === id)
             if (source) {
-                // Determine logic: Create NEW record for new version, maintain old as is?
-                // Or update current? Usually "Create New Version" means we now have a V2 draft.
-                const newTemplate = {
-                    ...source,
-                    id: `temp_${Date.now()}`,
-                    version: `v${versionData.version}`,
-                    status: 'Draft', // New versions usually start as Draft
-                    usageCount: 0,
-                    updatedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                    updatedBy: 'You',
-                    description: source.description // Keep description
-                }
-                this.templates.unshift(newTemplate as any)
+                const service = new AdminService()
+                await service.duplicateTemplate(id, { 
+                    version: versionData.version,
+                    name: source.name,
+                    status: 'Draft' 
+                })
+                await this.fetchTemplatesData()
 
                 this.auditLogs.unshift({
                     id: Date.now(),
                     admin: 'Current Admin',
                     action: 'Created New Version',
-                    target: `${source.name} ${newTemplate.version}`,
+                    target: `${source.name} v${versionData.version}`,
                     timestamp: new Date().toLocaleString(),
-                    details: `Created version ${versionData.version}`
+                    details: versionData.changelog
                 })
             }
+        } catch (err: any) {
+            this.error = err.message || 'Failed to create version'
+            console.error('Failed to create version', err)
+        } finally {
+            this.loading = false
+        }
+    },
+
+    async updateTemplate(id: string, templateData: any) {
+        this.loading = true
+        this.error = null
+        const service = new AdminService()
+        try {
+            await service.updateTemplate(id, templateData)
+            await this.fetchTemplatesData()
+            
+            this.auditLogs.unshift({
+                id: Date.now(),
+                admin: 'Current Admin',
+                action: 'Updated Template',
+                target: templateData.name || `Template ID ${id}`,
+                timestamp: new Date().toLocaleString(),
+                details: `Updated template details`
+            })
+        } catch (err: any) {
+            this.error = err.message || 'Failed to update template'
+            console.error('Failed to update template', err)
+            throw err
         } finally {
             this.loading = false
         }

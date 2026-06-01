@@ -36,6 +36,7 @@ interface DashboardState {
   primaryGoal: any | null
   goalsStats: { active: number, achieved: number, progress: number } | null
   frameworkThresholds: any[]
+  enrolledPrograms: any[]
   isAssessmentActive: boolean
   loading: boolean
   error: string | null
@@ -50,6 +51,7 @@ export const useDashboardStore = defineStore('dashboard', {
     primaryGoal: null,
     goalsStats: null,
     frameworkThresholds: [],
+    enrolledPrograms: [],
     isAssessmentActive: false,
     loading: false,
     error: null
@@ -87,15 +89,15 @@ export const useDashboardStore = defineStore('dashboard', {
   },
 
   actions: {
-    async fetchDashboardData() {
+    async fetchDashboardData(programId?: string | number) {
       this.loading = true
       this.error = null
       const dashboardService = new DashboardService()
       
       try {
         // Backend now uses the authenticated user's SME profile automatically
-        const response = await dashboardService.getDashboardData('me') 
-        const { company, pillars, progress, actions, primaryGoal, goalsStats, thresholds } = response
+        const response = await dashboardService.getDashboardData('me', programId) 
+        const { company, pillars, progress, actions, primaryGoal, goalsStats, thresholds, enrolled_programs } = response
         
         this.company = company
         this.pillars = pillars
@@ -104,6 +106,7 @@ export const useDashboardStore = defineStore('dashboard', {
         this.primaryGoal = primaryGoal
         this.goalsStats = goalsStats || { active: 0, achieved: 0, progress: 0 }
         this.frameworkThresholds = thresholds || []
+        this.enrolledPrograms = enrolled_programs || []
       } catch (error: any) {
         this.error = error.message
         console.error('Dashboard data fetch error:', error)

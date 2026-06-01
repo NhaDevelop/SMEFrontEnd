@@ -310,7 +310,7 @@ export const useAdminFrameworkStore = defineStore('adminFramework', {
 
     async addSector(data: any) {
       try {
-        const s = await adminService.addSector(data)
+        const s = await adminService.saveSector(data)
         if (s) (this.sectors as any[]).push(s)
       } catch (e: any) {
         this.showNotification(e.message || 'Failed to add sector', 'error')

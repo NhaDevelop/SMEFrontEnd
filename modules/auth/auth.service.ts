@@ -16,9 +16,7 @@ export class AuthService {
     return this.repository.logout()
   }
 
-  async refreshToken(currentToken: string): Promise<AuthResponse> {
-    return this.repository.refreshToken(currentToken)
-  }
+
 
   async getCurrentUser(): Promise<User | null> {
     return this.repository.getUser()

@@ -19,6 +19,18 @@
 
             <!-- Content -->
             <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Program Selection -->
+                <div v-if="dashboardStore.enrolledPrograms && dashboardStore.enrolledPrograms.length > 0" class="space-y-1">
+                    <label class="block text-sm font-medium text-gray-700">Select Program Focus</label>
+                    <select v-model="form.programId"
+                        class="w-full rounded-lg border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2.5 border">
+                        <option value="">Global Assessment (Latest)</option>
+                        <option v-for="prog in dashboardStore.enrolledPrograms" :key="prog.id" :value="prog.id">
+                            {{ prog.name }}
+                        </option>
+                    </select>
+                </div>
+
                 <!-- Quick Templates -->
                 <div v-if="quickTemplates.length > 0" class="-mx-2 px-2">
                     <h3 class="text-sm font-medium text-gray-700 mb-3 block">Quick Templates (Based on Assessment Gaps)</h3>
@@ -132,6 +144,7 @@ const errors = reactive({
 })
 
 const form = reactive({
+    programId: '',
     title: '',
     description: '',
     deadline: '',
@@ -157,10 +170,20 @@ function applyTemplate(template: any) {
     if (template.pillar && form.pillars.length) {
         const pillarNode = form.pillars.find(p => p.name.toLowerCase() === template.pillar.toLowerCase())
         if (pillarNode) {
-            // Boost pillar target exactly by the framework impact, safely bounded.
-            const boost = Math.ceil(template.impact || 0)
-            const targetBefore = pillarNode.target
-            pillarNode.target = Math.min(100, Math.round(pillarNode.score + boost))
+            isSyncing = true
+            
+            // Use pillarImpactPercentage to correctly boost the specific pillar's score out of 100
+            const boost = Math.ceil(template.pillarImpactPercentage || template.impact || 0)
+            
+            // Ensure it boosts at least 5 points, or the true impact, whichever is higher
+            const effectiveBoost = Math.max(5, boost)
+            
+            pillarNode.target = Math.min(100, Math.round(pillarNode.score + effectiveBoost))
+            
+            // Immediately calculate new target score
+            form.targetScore = calculateOverallScore(form.pillars.map(p => ({ score: p.target, weight: p.weight })))
+            
+            setTimeout(() => { isSyncing = false }, 50)
         }
     }
 }
@@ -266,9 +289,32 @@ onMounted(async () => {
     }
 })
 
-function close() {
+// Watch programId change
+watch(() => form.programId, async (newProgramId) => {
+    loading.value = true
+    try {
+        await dashboardStore.fetchDashboardData(newProgramId)
+        initializePillars()
+        
+        // Reset quick template selections if any
+        form.title = ''
+        form.description = ''
+    } finally {
+        loading.value = false
+    }
+})
+
+async function close() {
     if (loading.value) return
     emit('close')
+    // Reset back to global dashboard data so main UI isn't stuck on a specific program
+    if (form.programId) {
+        form.programId = ''
+        // Avoid re-fetching immediately to prevent jitter on close animation
+        setTimeout(async () => {
+            await dashboardStore.fetchDashboardData()
+        }, 300)
+    }
 }
 
 async function createGoal() {

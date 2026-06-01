@@ -7,9 +7,10 @@ This document shows you exactly which parts of your system are already talking t
 ## 🟢 Real Laravel Backend APIs (Live on :8000)
 These endpoints are currently being called through the `useApi()` composable pointing to your Laravel server at `http://127.0.0.1:8000/api`.
 
-### Authentication
-*   [x] **Login** (`POST /api/auth/login`)
-*   [x] **Logout** (`POST /api/auth/logout`)
+### Authentication (Laravel Sanctum Bearer tokens)
+*   [x] **Login** (`POST /api/auth/login`) — returns `access_token`
+*   [x] **Logout** (`POST /api/auth/logout`) — revokes Sanctum token
+*   [x] **Refresh** (`POST /api/auth/refresh`) — rotates token
 *   [x] **Fetch Current User** (`GET /api/auth/profile`)
 
 ### Admin Management

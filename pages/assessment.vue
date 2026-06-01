@@ -52,7 +52,10 @@
               <ClipboardDocumentCheckIcon class="w-5 h-5 text-teal-600" />
             </div>
             <div class="flex items-center gap-2">
-              <span
+              <span v-if="template.isFinished" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">
+                PROGRAM ENDED
+              </span>
+              <span v-else
                 :class="getTemplateType(template.id) === 'Quick' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700'"
                 class="px-2 py-0.5 rounded-full text-[10px] font-semibold">
                 {{ getTemplateType(template.id) }}
@@ -74,11 +77,15 @@
 
           <div
             class="absolute inset-x-5 bottom-4 transition-all duration-200 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0">
-            <button type="button" @click="openTemplatePreview(template)"
+            <button v-if="!template.isFinished" type="button" @click="openTemplatePreview(template)"
               class="w-full px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 shadow-sm">
               <span class="text-xs">&#9679;</span>
               Preview Questions
             </button>
+            <div v-else class="w-full px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-gray-400 text-sm font-medium flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+              Assessment Closed
+            </div>
           </div>
         </div>
       </div>
@@ -318,7 +325,7 @@
                     <select v-model="formData.sector"
                       class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-shadow text-sm appearance-none bg-white">
                       <option value="" disabled selected>Select sector</option>
-                      <option v-for="sector in sectors" :key="sector" :value="sector">{{ sector }}</option>
+                      <option v-for="sector in sectors" :key="sector.id" :value="sector.name">{{ sector.name }}</option>
                     </select>
                     <ChevronDownIcon
                       class="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -654,6 +661,7 @@ import {
 import { CheckCircleIcon as CheckCircleIconSolid } from '@heroicons/vue/24/solid'
 
 import { smeService } from '~/modules/sme/sme.service'
+import { adminService } from '~/modules/admin/admin.service'
 import { useSmeProgramStore } from '~/stores/smeProgram.store'
 import { useDashboardStore } from '~/stores/dashboard.store'
 import { calculateOverallScore } from '~/utils/helpers'
@@ -749,7 +757,8 @@ const availableTemplates = computed(() => {
       description: p.description,
       version: p.templateVersion || p.version || null,
       duration: 15, // Mock duration for now
-      programName: p.name
+      programName: p.name,
+      isFinished: p.isFinished || p.isAssessmentPeriodOver || false
     }))
 })
 
@@ -1183,7 +1192,7 @@ const navigateToDashboard = async () => {
   navigateTo('/sme/dashboard')
 }
 
-const sectors = ['Technology', 'Healthcare', 'FinTech', 'AgriTech', 'E-commerce', 'Manufacturing', 'CleanTech', 'EdTech', 'Services', 'Logistics']
+const sectors = ref<any[]>([])
 const locations = ['Phnom Penh', 'Siem Reap', 'Battambang', 'Sihanoukville', 'Kampot', 'Kampong Cham', 'Takeo', 'Kandal', 'Kep', 'Mondulkiri']
 
 // Helper functions to handle both option formats
@@ -1228,6 +1237,13 @@ const nextSection = () => {
 }
 
 onMounted(async () => {
+  // Load industry sectors from system
+  try {
+    sectors.value = await adminService.fetchPublicSectors()
+  } catch (e) {
+    console.error('Failed to load sectors', e)
+  }
+
   loadingTemplates.value = true
   try {
     // 1. Fetch available programs (which includes templates)

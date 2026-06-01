@@ -1,32 +1,32 @@
 <template>
     <div>
 
-        <!-- ─── Hero ─────────────────────────────────────────────────── -->
-        <section class="bg-gray-50/60 pt-32 pb-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row items-center gap-16">
+        <!-- Hero -->
+        <section class="bg-gray-50/60 pt-20 pb-12">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-10">
 
                     <!-- Left copy -->
                     <div class="flex-1">
                         <span
-                            class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-[11px] font-semibold mb-6 tracking-wide">
+                            class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-[11px] font-semibold mb-4 tracking-wide">
                             For SMEs
                         </span>
-                        <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-6">
+                        <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900 leading-[1.15] mb-4">
                             Become <span class="text-teal-600">Investor Ready</span>
                         </h1>
-                        <p class="text-gray-500 text-lg leading-relaxed mb-10 max-w-lg">
+                        <p class="text-gray-500 text-sm leading-relaxed mb-7 max-w-md">
                             Understand what investors look for, identify your gaps, and build a compelling case for
                             investment with our proven assessment framework.
                         </p>
-                        <div class="flex flex-wrap items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-3">
                             <NuxtLink to="/login"
-                                class="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg shadow-lg shadow-teal-600/20 hover:shadow-teal-600/30 transition-all active:scale-95">
+                                class="inline-flex items-center gap-2 px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-lg shadow-md shadow-teal-600/20 transition-all active:scale-95">
                                 Start Free Assessment
                                 <ArrowRightIcon class="w-4 h-4" />
                             </NuxtLink>
                             <NuxtLink to="/programs"
-                                class="inline-flex items-center gap-2 px-7 py-3.5 bg-white border border-gray-200 text-gray-700 font-semibold rounded-lg hover:border-teal-300 hover:text-teal-700 transition-all shadow-sm">
+                                class="inline-flex items-center gap-2 px-6 py-2.5 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg hover:border-teal-300 hover:text-teal-700 transition-all shadow-sm">
                                 Browse Programs
                             </NuxtLink>
                         </div>
@@ -34,15 +34,15 @@
 
                     <!-- Right — Pillars card -->
                     <div class="flex-1 w-full">
-                        <div class="bg-white rounded-2xl border border-gray-100 shadow-xl p-8">
-                            <div class="flex items-center gap-3 mb-6">
-                                <ClipboardDocumentListIcon class="w-6 h-6 text-teal-600" />
-                                <h2 class="text-base font-bold text-gray-900">8 Assessment Pillars</h2>
+                        <div class="bg-white rounded-xl border border-gray-100 shadow-lg p-6">
+                            <div class="flex items-center gap-2.5 mb-5">
+                                <ClipboardDocumentListIcon class="w-5 h-5 text-teal-600" />
+                                <h2 class="text-sm font-bold text-gray-900">8 Assessment Pillars</h2>
                             </div>
-                            <div class="grid grid-cols-2 gap-3">
+                            <div class="grid grid-cols-2 gap-2.5">
                                 <div v-for="pillar in pillars" :key="pillar"
-                                    class="flex items-center gap-2 text-sm text-gray-700">
-                                    <CheckCircleIcon class="w-4 h-4 text-teal-500 shrink-0" />
+                                    class="flex items-center gap-2 text-xs text-gray-700">
+                                    <CheckCircleIcon class="w-3.5 h-3.5 text-teal-500 shrink-0" />
                                     {{ pillar }}
                                 </div>
                             </div>
@@ -53,73 +53,72 @@
             </div>
         </section>
 
-        <!-- ─── Why SMEs Choose IRIP ──────────────────────────────────── -->
-        <section class="py-24 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-bold text-gray-900 mb-4 tracking-tight">Why SMEs Choose IRIP</h2>
-                    <p class="text-gray-500 text-lg max-w-xl mx-auto">Our platform gives you the tools and insights to
+        <!-- Why SMEs Choose IRIP -->
+        <section class="py-14 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3 tracking-tight">Why SMEs Choose IRIP</h2>
+                    <p class="text-gray-500 text-sm max-w-md mx-auto">Our platform gives you the tools and insights to
                         present your best self to investors.</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     <NuxtLink v-for="feat in features" :key="feat.title" :to="`/landing/features/sme/${feat.slug}`"
-                        class="p-8 border border-gray-100 rounded-2xl hover:shadow-lg hover:border-teal-100 transition-all group cursor-pointer">
+                        class="p-5 border border-gray-100 rounded-xl hover:shadow-md hover:border-teal-100 transition-all group cursor-pointer">
                         <div
-                            class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center mb-6 group-hover:bg-teal-100 transition-colors">
-                            <component :is="feat.icon" class="w-6 h-6 text-teal-600" />
+                            class="w-10 h-10 rounded-lg bg-teal-50 flex items-center justify-center mb-4 group-hover:bg-teal-100 transition-colors">
+                            <component :is="feat.icon" class="w-5 h-5 text-teal-600" />
                         </div>
                         <h3
-                            class="font-bold text-gray-900 mb-2 text-lg group-hover:text-teal-700 transition-colors flex items-center justify-between gap-2">
+                            class="font-semibold text-gray-900 mb-1.5 text-sm group-hover:text-teal-700 transition-colors flex items-center justify-between gap-2">
                             {{ feat.title }}
-                            <ArrowRightIcon
-                                class="w-4 h-4 text-gray-300 group-hover:text-teal-400 shrink-0 transition-colors" />
+                            <ArrowRightIcon class="w-3.5 h-3.5 text-gray-300 group-hover:text-teal-400 shrink-0 transition-colors" />
                         </h3>
-                        <p class="text-gray-500 text-sm leading-relaxed">{{ feat.description }}</p>
+                        <p class="text-gray-500 text-xs leading-relaxed">{{ feat.description }}</p>
                     </NuxtLink>
                 </div>
             </div>
         </section>
 
-        <!-- ─── Your Journey ──────────────────────────────────────────── -->
-        <section class="py-24 bg-gray-50/60">
+        <!-- Your Journey -->
+        <section class="py-14 bg-gray-50/60">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-bold text-gray-900 mb-4 tracking-tight">Your Journey to Investment</h2>
-                    <p class="text-gray-500 text-lg">Follow our proven 5-step process to become investment ready.</p>
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3 tracking-tight">Your Journey to Investment</h2>
+                    <p class="text-gray-500 text-sm">Follow our proven 5-step process to become investment ready.</p>
                 </div>
-                <div class="space-y-4">
+                <div class="space-y-3">
                     <div v-for="(step, i) in journey" :key="step.title"
-                        class="flex items-start gap-6 bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-teal-100 transition-all">
+                        class="flex items-start gap-5 bg-white border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-teal-100 transition-all">
                         <div
-                            class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center text-sm font-bold shrink-0">
+                            class="w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
                             {{ String(i + 1).padStart(2, '0') }}
                         </div>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-1">{{ step.title }}</h3>
-                            <p class="text-gray-500 text-sm leading-relaxed">{{ step.description }}</p>
+                            <h3 class="font-semibold text-gray-900 mb-0.5 text-sm">{{ step.title }}</h3>
+                            <p class="text-gray-500 text-xs leading-relaxed">{{ step.description }}</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ─── FAQ ───────────────────────────────────────────────────── -->
-        <section class="py-24 bg-white">
+        <!-- FAQ -->
+        <section class="py-14 bg-white">
             <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-bold text-gray-900 mb-4 tracking-tight">Questions from SMEs</h2>
-                    <p class="text-gray-500">Get answers to common questions about becoming investment ready.</p>
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3 tracking-tight">Questions from SMEs</h2>
+                    <p class="text-gray-500 text-sm">Get answers to common questions about becoming investment ready.</p>
                 </div>
                 <div class="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden">
                     <div v-for="(faq, i) in faqs" :key="i">
                         <button @click="toggleFaq(i)"
-                            class="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-gray-50 transition-colors group">
-                            <span class="font-medium text-gray-800 group-hover:text-teal-700 transition-colors">{{
+                            class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-gray-50 transition-colors group">
+                            <span class="font-medium text-gray-800 text-sm group-hover:text-teal-700 transition-colors">{{
                                 faq.question }}</span>
                             <ChevronDownIcon
-                                :class="['w-5 h-5 text-gray-400 transition-transform', faq.open ? 'rotate-180' : '']" />
+                                :class="['w-4 h-4 text-gray-400 transition-transform shrink-0 ml-3', faq.open ? 'rotate-180' : '']" />
                         </button>
-                        <div v-show="faq.open" class="px-6 pb-5 text-gray-500 text-sm leading-relaxed bg-gray-50/50">
+                        <div v-show="faq.open" class="px-5 pb-4 text-gray-500 text-xs leading-relaxed bg-gray-50/50">
                             {{ faq.answer }}
                         </div>
                     </div>
@@ -127,15 +126,15 @@
             </div>
         </section>
 
-        <!-- ─── Final CTA ─────────────────────────────────────────────── -->
-        <section class="bg-teal-600 py-20 text-center">
+        <!-- Final CTA -->
+        <section class="bg-teal-600 py-12 text-center">
             <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
-                <RocketLaunchIcon class="w-14 h-14 text-white/60 mx-auto mb-6" />
-                <h2 class="text-3xl font-bold text-white mb-4 tracking-tight">Ready to Take the First Step?</h2>
-                <p class="text-teal-100/80 mb-10">Create your free account and complete your first assessment in under
-                    an hour.</p>
+                <RocketLaunchIcon class="w-10 h-10 text-white/60 mx-auto mb-4" />
+                <h2 class="text-2xl font-bold text-white mb-3 tracking-tight">Ready to Take the First Step?</h2>
+                <p class="text-teal-100/80 text-sm mb-7">Create your free account and complete your first assessment in
+                    under an hour.</p>
                 <NuxtLink to="/login"
-                    class="inline-flex items-center gap-2 px-8 py-4 bg-white text-teal-700 font-semibold rounded-lg hover:bg-teal-50 transition-all shadow-xl active:scale-95">
+                    class="inline-flex items-center gap-2 px-7 py-2.5 bg-white text-teal-700 text-sm font-semibold rounded-lg hover:bg-teal-50 transition-all shadow-lg active:scale-95">
                     Start Free Assessment
                     <ArrowRightIcon class="w-4 h-4" />
                 </NuxtLink>
@@ -162,7 +161,6 @@ import {
 
 definePageMeta({ layout: 'landing' })
 
-// Modal logic removed
 const pillars = [
     'Team & Leadership',
     'Business Model',

@@ -1,14 +1,14 @@
 import { useApi } from '~/composables/useApi'
 
 export class SmeRepository {
-  async getSmeDetails() {
+  async getSmeDetails(id?: string | number) {
     const api = useApi()
-    return await api('/sme/profile')
+    return await api(id ? `/admin/smes/${id}` : '/sme/profile')
   }
 
-  async getSmeDashboard() {
+  async getSmeDashboard(id?: string | number) {
     const api = useApi()
-    return await api('/sme/dashboard')
+    return await api(id ? `/admin/smes/${id}/dashboard` : '/sme/dashboard')
   }
 
   async getEnrolledPrograms() {

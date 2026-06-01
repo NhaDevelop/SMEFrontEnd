@@ -320,13 +320,13 @@
             </div>
           </div>
 
-          <LazyUsersApprovedUsers v-if="activeTab === 'approved'" />
-          <LazyUsersAuditLogTab v-if="activeTab === 'audit'" />
+          <LazyApprovedUsers v-if="activeTab === 'approved'" />
+          <LazyAuditLogTab v-if="activeTab === 'audit'" />
         </div>
       </div>
     </main>
 
-    <LazyUsersCreateUserModal :is-open="isCreateModalOpen" :loading="loading" @close="isCreateModalOpen = false"
+    <LazyCreateUserModal :is-open="isCreateModalOpen" :loading="loading" @close="isCreateModalOpen = false"
       @create="handleCreateUserSubmit" />
 
     <!-- Success/Error Toast -->

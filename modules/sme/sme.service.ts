@@ -3,8 +3,8 @@ import { SmeRepository } from './sme.repository'
 export class SmeService {
   private repo = new SmeRepository()
 
-  async fetchSmeDetails() {
-    const response = await this.repo.getSmeDetails() as any
+  async fetchSmeDetails(id?: string | number) {
+    const response = await this.repo.getSmeDetails(id) as any
     // data is unwrapped by useApi if it exists
     const sme = response?.data || response
     
@@ -63,8 +63,8 @@ export class SmeService {
     }
   }
 
-  async fetchSmeDashboard() {
-    const response = await this.repo.getSmeDashboard() as any
+  async fetchSmeDashboard(id?: string | number) {
+    const response = await this.repo.getSmeDashboard(id) as any
     const data = response?.data || response
     
     return {

@@ -102,19 +102,17 @@
                                 <div v-if="activeMenuId === template.id"
                                     class="absolute right-0 top-8 w-56 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-20">
 
-                                    <button @click.stop="viewDetails(template)"
-                                        class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-3">
-                                        <EyeIcon class="w-4 h-4 text-gray-500" /> View Details
+                                    <button @click.stop="viewDetails(template)" class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
+                                        <EyeIcon class="w-4 h-4 text-gray-400" /> View Details
                                     </button>
-
-                                    <button @click.stop="navigateToBuilder(template.id)"
-                                        class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-3">
-                                        <PencilSquareIcon class="w-4 h-4 text-gray-500" /> Edit Template
+                                    <button @click.stop="openEditModal(template)" class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 border-b border-gray-100">
+                                        <AdjustmentsHorizontalIcon class="w-4 h-4 text-gray-400" /> Edit Metadata
                                     </button>
-
-                                    <button @click.stop="duplicateTemplate(template.id)"
-                                        class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-3">
-                                        <DocumentDuplicateIcon class="w-4 h-4 text-gray-500" /> Duplicate
+                                    <button @click.stop="navigateToBuilder(template.id)" class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
+                                        <PencilSquareIcon class="w-4 h-4 text-gray-400" /> Edit Questions
+                                    </button>
+                                    <button @click.stop="duplicateTemplate(template.id)" class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
+                                        <DocumentDuplicateIcon class="w-4 h-4 text-gray-400" /> Duplicate
                                     </button>
 
                                     <button @click.stop="openVersionModal(template)"
@@ -152,8 +150,8 @@
                             </div>
                         </div>
 
-                        <!-- Status & Version -->
-                        <div class="flex items-center gap-3 mb-4">
+                        <!-- Status, Version, Industry -->
+                        <div class="flex items-center gap-2 mb-4 flex-wrap">
                             <span :class="[
                                 'px-2.5 py-0.5 rounded-full text-xs font-medium flex items-center gap-1.5',
                                 template.status === 'Active' ? 'bg-emerald-100 text-emerald-700' :
@@ -164,7 +162,8 @@
                                 <ArchiveBoxIcon v-else class="w-3.5 h-3.5" />
                                 {{ template.status }}
                             </span>
-                            <span class="text-xs text-gray-400 font-normal">{{ template.version }}</span>
+                            <span class="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-0.5 rounded text-center min-w-fit">{{ template.version }}</span>
+                            <span v-if="template.industry" class="text-xs text-cyan-700 font-medium bg-cyan-50 border border-cyan-100 px-2 py-0.5 rounded text-center truncate max-w-[120px]" :title="template.industry">{{ template.industry }}</span>
                         </div>
 
                         <!-- Description -->
@@ -205,6 +204,7 @@
         </main>
 
         <CreateTemplateModal v-if="showCreateModal" @cancel="showCreateModal = false" @save="handleCreateTemplate" />
+        <CreateTemplateModal v-if="editModalTemplate" :editTemplate="editModalTemplate" @cancel="editModalTemplate = null" @save="handleEditTemplate" />
         <TemplateDetailsModal v-if="selectedTemplate" :template="selectedTemplate" @close="selectedTemplate = null"
             @edit="navigateToBuilder(selectedTemplate?.id); selectedTemplate = null" />
         <CreateVersionModal v-if="versionModalTemplate" :templateName="versionModalTemplate.name"
@@ -235,7 +235,8 @@ import {
     TrashIcon,
     EyeIcon,
     ArrowPathIcon,
-    NoSymbolIcon
+    NoSymbolIcon,
+    AdjustmentsHorizontalIcon
 } from '@heroicons/vue/24/outline'
 
 const router = useRouter()
@@ -249,6 +250,7 @@ const activeMenuId = ref<string | null>(null)
 // Modal States
 const selectedTemplate = ref<any>(null)
 const versionModalTemplate = ref<any>(null)
+const editModalTemplate = ref<any>(null)
 
 onMounted(async () => {
     await adminStore.fetchTemplatesData()
@@ -319,6 +321,18 @@ const duplicateTemplate = async (id: string) => {
 const publishTemplate = async (id: string) => {
     await adminStore.updateTemplateStatus(id, 'Active')
     activeMenuId.value = null
+}
+
+const openEditModal = (template: any) => {
+    editModalTemplate.value = template
+    activeMenuId.value = null
+}
+
+const handleEditTemplate = async (form: any) => {
+    if (editModalTemplate.value) {
+        await adminStore.updateTemplate(editModalTemplate.value.id, form)
+        editModalTemplate.value = null
+    }
 }
 
 const unpublishTemplate = async (id: string) => {

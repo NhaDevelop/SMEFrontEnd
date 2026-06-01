@@ -1,11 +1,5 @@
-export default defineNuxtRouteMiddleware((to, from) => {
-  const auth = useAuthStore()
+import { requireRole } from '~/utils/auth-guard'
 
-  if (!auth.isAuthenticated) {
-    return navigateTo('/')
-  }
-
-  if (auth.role !== 'ADMIN') {
-    return navigateTo('/')
-  }
+export default defineNuxtRouteMiddleware(() => {
+  return requireRole('ADMIN')
 })

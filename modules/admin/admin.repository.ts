@@ -223,4 +223,9 @@ export class AdminRepository {
     const api = useApi()
     return await api(`/admin/templates/${id}`, { method: 'DELETE' })
   }
+
+  async duplicateTemplate(id: number | string, data?: any) {
+    const api = useApi()
+    return await api(`/admin/templates/${id}/duplicate`, { method: 'POST', body: data || {} })
+  }
 }

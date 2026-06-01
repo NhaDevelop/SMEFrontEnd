@@ -117,7 +117,7 @@
                                 <div class="relative flex items-center h-8 group cursor-pointer">
                                     <div class="absolute -left-28 w-24 text-right pr-2">
                                         <span
-                                            class="text-xs text-gray-500 font-medium leading-tight block">Investor<br>Ready</span>
+                                            class="text-xs text-gray-500 font-medium leading-tight block">Investor<br />Ready</span>
                                     </div>
                                     <div class="w-full h-8 relative flex items-center rounded-sm overflow-visible">
                                         <!-- Hover Background Track -->

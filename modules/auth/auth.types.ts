@@ -58,5 +58,6 @@ export interface User {
 export interface AuthResponse {
   access_token: string
   token_type: string
-  expires_in: number
+  /** Seconds until expiry; null when Sanctum expiration is not configured */
+  expires_in: number | null
 }

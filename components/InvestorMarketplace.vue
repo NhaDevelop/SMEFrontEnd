@@ -257,7 +257,7 @@ const filters = ref({
     risk: store.filters.risk || 'All Risks'
 })
 
-const sectors = ['All Sectors', 'Agriculture', 'Technology', 'Healthcare', 'CleanTech']
+const sectors = computed(() => ['All Sectors', ...sectorsList.value.map((s: any) => s.name)])
 const risks = ['All Risks', 'Low Risk', 'Medium Risk', 'High Risk']
 
 // Sync local state to store filter

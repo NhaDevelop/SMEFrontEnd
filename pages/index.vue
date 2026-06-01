@@ -2,41 +2,41 @@
   <div>
 
     <!-- Hero Section -->
-    <section class="relative pt-32 pb-16 lg:pt-44 lg:pb-24 overflow-hidden">
+    <section class="relative pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
       <!-- Background Shapes -->
       <div
-        class="absolute top-0 right-0 -z-10 w-[500px] h-[500px] bg-teal-50/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4">
+        class="absolute top-0 right-0 -z-10 w-[400px] h-[400px] bg-teal-50/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4">
       </div>
       <div
-        class="absolute bottom-0 left-0 -z-10 w-[300px] h-[300px] bg-teal-50/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4">
+        class="absolute bottom-0 left-0 -z-10 w-[250px] h-[250px] bg-teal-50/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4">
       </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div
-          class="inline-flex items-center px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-[11px] font-semibold mb-8 transition-transform hover:scale-105">
+          class="inline-flex items-center px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-[11px] font-semibold mb-6 transition-transform hover:scale-105">
           Trusted by 500+ SMEs across Southeast Asia
         </div>
 
         <h1
-          class="text-4xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-6 leading-[1.1] max-w-4xl mx-auto">
+          class="text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 mb-5 leading-[1.15] max-w-3xl mx-auto">
           Your Path to <span class="text-teal-600">Investment Readiness</span>
         </h1>
 
-        <p class="text-lg text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+        <p class="text-base text-gray-500 mb-8 max-w-xl mx-auto leading-relaxed">
           Assess, improve, and showcase your startup's investment potential with our comprehensive readiness platform.
         </p>
 
         <ClientOnly>
           <div v-if="auth.isAuthenticated.value" class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <NuxtLink :to="dashboardRoute"
-              class="w-full sm:w-auto px-10 py-4 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl transition-all shadow-xl shadow-teal-600/25 hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2 text-base">
+              class="w-full sm:w-auto px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg transition-all shadow-lg shadow-teal-600/25 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 text-sm">
               Go to Your Dashboard
-              <ArrowRightIcon class="w-5 h-5" />
+              <ArrowRightIcon class="w-4 h-4" />
             </NuxtLink>
           </div>
           <div v-else class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <NuxtLink to="/login"
-              class="w-full sm:w-auto px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-lg transition-all shadow-xl shadow-teal-600/25 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
+              class="w-full sm:w-auto px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-lg transition-all shadow-lg shadow-teal-600/25 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
               Start Free Assessment
               <ArrowRightIcon class="w-4 h-4" />
             </NuxtLink>
@@ -50,11 +50,11 @@
     </section>
 
     <!-- Metrics Bar -->
-    <section class="py-12 bg-gray-50/50 border-y border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+    <section class="py-10 bg-gray-50/50 border-y border-gray-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div v-for="metric in metrics" :key="metric.label" class="space-y-1">
-            <div class="text-3xl font-bold text-teal-600 tracking-tight">{{ metric.value }}</div>
+            <div class="text-2xl font-bold text-teal-600 tracking-tight">{{ metric.value }}</div>
             <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">{{ metric.label }}</div>
           </div>
         </div>
@@ -62,63 +62,65 @@
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
-        <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 tracking-tight">Everything You Need to Succeed
-        </h2>
-        <p class="text-lg text-gray-500 max-w-xl mx-auto">Evaluation and improvement tools for investment readiness.</p>
-      </div>
+    <section id="features" class="py-16 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-3 tracking-tight">Everything You Need to Succeed
+          </h2>
+          <p class="text-base text-gray-500 max-w-md mx-auto">Evaluation and improvement tools for investment
+            readiness.</p>
+        </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           <div v-for="feature in features" :key="feature.title"
-            class="p-7 bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-xl hover:border-teal-100 transition-all duration-500 group">
+            class="p-6 bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-lg hover:border-teal-100 transition-all duration-300 group">
             <div
-              class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-teal-600 group-hover:scale-110 group-hover:rotate-3 transition-all">
+              class="w-10 h-10 bg-teal-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-teal-600 group-hover:scale-110 transition-all">
               <component :is="feature.icon" class="w-5 h-5 text-teal-600 group-hover:text-white" />
             </div>
-            <h3 class="text-lg font-semibold text-gray-900 mb-3 tracking-tight">{{ feature.title }}</h3>
-            <p class="text-sm text-gray-500 leading-relaxed">{{ feature.description }}</p>
+            <h3 class="text-sm font-semibold text-gray-900 mb-2 tracking-tight">{{ feature.title }}</h3>
+            <p class="text-xs text-gray-500 leading-relaxed">{{ feature.description }}</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- How It Works Section -->
-    <section id="how-it-works" class="py-24 bg-gray-50/50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 tracking-tight">How It Works</h2>
-          <p class="text-lg text-gray-500">Simple steps to showcase your business to investors.</p>
+    <section id="how-it-works" class="py-16 bg-gray-50/50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-3 tracking-tight">How It Works</h2>
+          <p class="text-base text-gray-500">Simple steps to showcase your business to investors.</p>
         </div>
-        <div class="grid md:grid-cols-3 gap-10">
+        <div class="grid md:grid-cols-3 gap-8">
           <div v-for="(step, index) in steps" :key="step.title" class="flex flex-col items-center text-center group">
             <div
-              class="w-14 h-14 bg-white border-2 border-teal-600 text-teal-600 rounded-xl flex items-center justify-center text-xl font-bold mb-6 group-hover:bg-teal-600 group-hover:text-white transition-all shadow-lg shadow-teal-600/10">
+              class="w-12 h-12 bg-white border-2 border-teal-600 text-teal-600 rounded-xl flex items-center justify-center text-base font-bold mb-5 group-hover:bg-teal-600 group-hover:text-white transition-all shadow-md shadow-teal-600/10">
               0{{ index + 1 }}
             </div>
-            <h3 class="text-lg font-semibold text-gray-900 mb-2 tracking-tight">{{ step.title }}</h3>
-            <p class="text-sm text-gray-500 max-w-[240px] mx-auto leading-relaxed">{{ step.description }}</p>
+            <h3 class="text-sm font-semibold text-gray-900 mb-2 tracking-tight">{{ step.title }}</h3>
+            <p class="text-xs text-gray-500 max-w-[200px] mx-auto leading-relaxed">{{ step.description }}</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Testimonials Section -->
-    <section id="testimonials" class="py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 tracking-tight">Success Stories</h2>
-          <p class="text-lg text-gray-500">Hear from SMEs who successfully matched with investors.</p>
+    <section id="testimonials" class="py-16 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-3 tracking-tight">Success Stories</h2>
+          <p class="text-base text-gray-500">Hear from SMEs who successfully matched with investors.</p>
         </div>
-        <div class="grid md:grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 gap-6">
           <div v-for="testimonial in testimonials" :key="testimonial.author"
-            class="p-10 bg-gray-50/50 rounded-[2rem] border border-gray-100 hover:border-teal-100 transition-all relative group">
-            <QuoteIcon class="absolute top-8 right-8 w-12 h-12 text-teal-600/5 group-hover:text-teal-600/10" />
-            <p class="text-lg text-gray-600 mb-8 italic leading-relaxed">"{{ testimonial.quote }}"</p>
+            class="p-8 bg-gray-50/50 rounded-2xl border border-gray-100 hover:border-teal-100 transition-all relative group">
+            <QuoteIcon class="absolute top-6 right-6 w-10 h-10 text-teal-600/5 group-hover:text-teal-600/10" />
+            <p class="text-sm text-gray-600 mb-6 italic leading-relaxed">"{{ testimonial.quote }}"</p>
             <div>
-              <div class="font-semibold text-gray-900 tracking-tight">{{ testimonial.author }}</div>
-              <div class="text-sm text-gray-400 font-medium uppercase tracking-widest">{{ testimonial.role }}</div>
+              <div class="text-sm font-semibold text-gray-900 tracking-tight">{{ testimonial.author }}</div>
+              <div class="text-xs text-gray-400 font-medium uppercase tracking-widest mt-0.5">{{ testimonial.role }}
+              </div>
             </div>
           </div>
         </div>
@@ -126,29 +128,28 @@
     </section>
 
     <!-- FAQ Section -->
-    <section id="faq" class="py-24 bg-gray-50">
+    <section id="faq" class="py-16 bg-gray-50">
       <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4 tracking-tighter">Frequently Asked Questions
-          </h2>
-          <p class="text-lg text-gray-500">Find answers to common questions about our platform.</p>
+        <div class="text-center mb-12">
+          <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-3 tracking-tight">Frequently Asked Questions</h2>
+          <p class="text-base text-gray-500">Find answers to common questions about our platform.</p>
         </div>
 
         <div class="space-y-2">
           <div v-for="(faq, index) in faqs" :key="index"
             class="bg-white rounded-lg border border-gray-100 overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md">
             <button @click="toggleFaq(index)"
-              class="w-full flex items-center justify-between p-6 text-left focus:outline-none group">
-              <span class="text-base font-medium text-gray-800 group-hover:text-teal-600 transition-colors">{{
+              class="w-full flex items-center justify-between px-5 py-4 text-left focus:outline-none group">
+              <span class="text-sm font-medium text-gray-800 group-hover:text-teal-600 transition-colors">{{
                 faq.question }}</span>
               <div
-                class="shrink-0 ml-4 w-6 h-6 rounded-full border border-gray-200 flex items-center justify-center group-hover:border-teal-300 transition-all">
+                class="shrink-0 ml-4 w-5 h-5 rounded-full border border-gray-200 flex items-center justify-center group-hover:border-teal-300 transition-all">
                 <ChevronDownIcon :class="{ 'rotate-180': faq.isOpen }"
-                  class="w-4 h-4 text-gray-400 transition-transform" />
+                  class="w-3.5 h-3.5 text-gray-400 transition-transform" />
               </div>
             </button>
             <div v-show="faq.isOpen"
-              class="px-7 pb-7 text-sm text-gray-500 leading-relaxed animate-[fade-in_0.3s_ease-out]">
+              class="px-5 pb-5 text-xs text-gray-500 leading-relaxed animate-[fade-in_0.3s_ease-out]">
               {{ faq.answer }}
             </div>
           </div>
@@ -156,21 +157,21 @@
       </div>
     </section>
 
-    <!-- Ready to Get Started CTA -->
-    <section class="py-20 bg-teal-700 text-center text-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl lg:text-3xl font-semibold mb-4 tracking-tight">Ready to Get Started?</h2>
-        <p class="text-lg text-teal-100/80 mb-10 max-w-2xl mx-auto">
+    <!-- CTA Section -->
+    <section class="py-14 bg-teal-700 text-center text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl lg:text-3xl font-semibold mb-3 tracking-tight">Ready to Get Started?</h2>
+        <p class="text-sm text-teal-100/80 mb-8 max-w-xl mx-auto leading-relaxed">
           Join hundreds of SMEs who have improved their investment readiness with IRIP.
         </p>
         <ClientOnly>
           <NuxtLink v-if="auth.isAuthenticated.value" :to="dashboardRoute"
-            class="px-8 py-3 bg-white text-teal-700 font-semibold rounded-lg transition-all shadow-xl hover:-translate-y-0.5 active:scale-95 flex w-fit items-center justify-center gap-2 mx-auto">
+            class="px-7 py-2.5 bg-white text-teal-700 text-sm font-semibold rounded-lg transition-all shadow-lg hover:-translate-y-0.5 active:scale-95 inline-flex items-center gap-2">
             Go to Your Dashboard
             <ArrowRightIcon class="w-4 h-4" />
           </NuxtLink>
           <NuxtLink v-else to="/login"
-            class="px-8 py-3 bg-white text-teal-700 font-semibold rounded-lg transition-all shadow-xl hover:-translate-y-0.5 active:scale-95 flex w-fit items-center justify-center gap-2 mx-auto">
+            class="px-7 py-2.5 bg-white text-teal-700 text-sm font-semibold rounded-lg transition-all shadow-lg hover:-translate-y-0.5 active:scale-95 inline-flex items-center gap-2">
             Start Your Free Assessment
             <ArrowRightIcon class="w-4 h-4" />
           </NuxtLink>
@@ -179,30 +180,30 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-white pt-20 pb-10 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+    <footer class="bg-white pt-14 pb-8 border-t border-gray-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
           <!-- Brand Column -->
-          <div class="space-y-6">
+          <div class="space-y-4">
             <div class="flex items-center gap-2">
-              <img src="/logo.png" alt="CAM INVESTMENT" class="w-12 h-12 object-cover rounded-full shadow-sm" />
-              <span class="text-2xl font-semibold tracking-tight text-gray-900">CAM INVESTMENT</span>
+              <img src="/logo.png" alt="CAM INVESTMENT" class="w-8 h-8 object-cover rounded-full shadow-sm" />
+              <span class="text-sm font-bold tracking-tight text-gray-900">CAM INVESTMENT</span>
             </div>
-            <p class="text-sm text-gray-400 leading-relaxed max-w-[240px]">
+            <p class="text-xs text-gray-400 leading-relaxed max-w-[200px]">
               Investment Readiness Intelligence Platform
             </p>
           </div>
 
           <!-- Platform Column -->
           <div>
-            <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-widest mb-6">Platform</h4>
-            <ul class="space-y-4">
-              <li><a href="#how-it-works" class="text-sm text-gray-500 hover:text-teal-600 transition-colors">For
+            <h4 class="text-xs font-semibold text-gray-900 uppercase tracking-widest mb-4">Platform</h4>
+            <ul class="space-y-3">
+              <li><a href="#how-it-works" class="text-xs text-gray-500 hover:text-teal-600 transition-colors">For
                   SMEs</a></li>
-              <li><a href="#testimonials" class="text-sm text-gray-500 hover:text-teal-600 transition-colors">For
+              <li><a href="#testimonials" class="text-xs text-gray-500 hover:text-teal-600 transition-colors">For
                   Investors</a></li>
               <li>
-                <NuxtLink to="/programs" class="text-sm text-gray-500 hover:text-teal-600 transition-colors">Programs
+                <NuxtLink to="/programs" class="text-xs text-gray-500 hover:text-teal-600 transition-colors">Programs
                 </NuxtLink>
               </li>
             </ul>
@@ -210,36 +211,36 @@
 
           <!-- Company Column -->
           <div>
-            <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-widest mb-6">Company</h4>
-            <ul class="space-y-4">
-              <li><a href="#faq" class="text-sm text-gray-500 hover:text-teal-600 transition-colors">Contact</a></li>
+            <h4 class="text-xs font-semibold text-gray-900 uppercase tracking-widest mb-4">Company</h4>
+            <ul class="space-y-3">
+              <li><a href="#faq" class="text-xs text-gray-500 hover:text-teal-600 transition-colors">Contact</a></li>
               <li>
-                <NuxtLink to="/terms" class="text-sm text-gray-500 hover:text-teal-600 transition-colors">Terms of
+                <NuxtLink to="/terms" class="text-xs text-gray-500 hover:text-teal-600 transition-colors">Terms of
                   Service</NuxtLink>
               </li>
-              <li><a href="#" class="text-sm text-gray-500 hover:text-teal-600 transition-colors">Privacy
-                  Policy</a></li>
+              <li><a href="#" class="text-xs text-gray-500 hover:text-teal-600 transition-colors">Privacy Policy</a>
+              </li>
             </ul>
           </div>
 
           <!-- Get Started Column -->
           <div>
-            <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-widest mb-6">Get Started</h4>
-            <ul class="space-y-4">
+            <h4 class="text-xs font-semibold text-gray-900 uppercase tracking-widest mb-4">Get Started</h4>
+            <ul class="space-y-3">
               <li>
-                <NuxtLink to="/register" class="text-sm text-gray-500 hover:text-teal-600 transition-colors">Create
+                <NuxtLink to="/register" class="text-xs text-gray-500 hover:text-teal-600 transition-colors">Create
                   Account</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/login" class="text-sm text-gray-500 hover:text-teal-600 transition-colors">Sign In
+                <NuxtLink to="/login" class="text-xs text-gray-500 hover:text-teal-600 transition-colors">Sign In
                 </NuxtLink>
               </li>
             </ul>
           </div>
         </div>
 
-        <div class="pt-8 border-t border-gray-50 text-center">
-          <p class="text-xs font-medium text-gray-400 uppercase tracking-widest">
+        <div class="pt-6 border-t border-gray-50 text-center">
+          <p class="text-[10px] font-medium text-gray-400 uppercase tracking-widest">
             &copy; {{ new Date().getFullYear() }} CAM INVESTMENT. All rights reserved.
           </p>
         </div>
@@ -271,22 +272,19 @@ const QuoteIcon = (props) => h('svg', {
   })
 ])
 import {
-  ChartBarIcon,
   ArrowRightIcon,
   ChevronDownIcon,
   PresentationChartLineIcon,
   ArrowTrendingUpIcon,
   ShieldCheckIcon,
-  UserGroupIcon
+  UserGroupIcon,
+  ChartBarIcon
 } from '@heroicons/vue/24/outline'
 
 definePageMeta({
   layout: 'landing',
   hideLayoutFooter: true
 })
-
-
-const isScrolled = ref(false)
 
 const metrics = [
   { label: 'SMEs Assessed', value: '500+' },
@@ -345,7 +343,7 @@ const faqs = ref([
   },
   {
     question: "How does the assessment work?",
-    answer: "Our assessment evaluates your business across 8 key pillars: Team & Leadership, Business Model, Market & Traction, Financial Readiness, Operations, Legal & Governance, Data & Digital Maturity, and Growth & Scalability. The assessment takes about 30 - 45 minutes to complete and generates a comprehensive readiness score.",
+    answer: "Our assessment evaluates your business across 8 key pillars: Team & Leadership, Business Model, Market & Traction, Financial Readiness, Operations, Legal & Governance, Data & Digital Maturity, and Growth & Scalability. The assessment takes about 30-45 minutes to complete and generates a comprehensive readiness score.",
     isOpen: false
   },
   {
@@ -384,16 +382,9 @@ const toggleFaq = (index) => {
   faqs.value[index].isOpen = !faqs.value[index].isOpen
 }
 
-const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 50
-}
+const handleScroll = () => { }
 
 onMounted(() => {
-  handleScroll()
   window.addEventListener('scroll', handleScroll)
 })
 
@@ -406,19 +397,12 @@ onUnmounted(() => {
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.bg-dashed {
-  background-image: linear-gradient(to right, #a3dbce 33%, rgba(255, 255, 255, 0) 0%);
-  background-position: top;
-  background-size: 15px 2px;
-  background-repeat: repeat-x;
 }
 </style>

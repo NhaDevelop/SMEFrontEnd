@@ -19,21 +19,23 @@ export class AdminService {
       avatar: u.avatar
     })
 
+    const paginator = response?.data?.current_page !== undefined ? response.data : response;
+
     // Detect Laravel Paginator Object Directly
-    if (response && typeof response.current_page !== 'undefined' && Array.isArray(response.data)) {
+    if (paginator && typeof paginator.current_page !== 'undefined' && Array.isArray(paginator.data)) {
       return {
-        data: response.data.map(mapUser),
+        data: paginator.data.map(mapUser),
         meta: {
-          current_page: response.current_page,
-          last_page: response.last_page,
-          total: response.total
+          current_page: paginator.current_page,
+          last_page: paginator.last_page,
+          total: paginator.total
         },
-        stats: response.stats // Forward explicit DB stats
+        stats: response.stats || paginator.stats // Forward explicit DB stats
       }
     }
 
     // Fallback if not paginated
-    const userList = Array.isArray(response) ? response : (response?.data || response?.users || [])
+    const userList = Array.isArray(paginator) ? paginator : (paginator?.data || paginator?.users || [])
     if (Array.isArray(userList)) {
       return { data: userList.map(mapUser), meta: null, stats: response?.stats || null }
     }
@@ -57,19 +59,21 @@ export class AdminService {
       avatar: u.avatar
     })
 
-    if (response && typeof response.current_page !== 'undefined' && Array.isArray(response.data)) {
+    const paginator = response?.data?.current_page !== undefined ? response.data : response;
+
+    if (paginator && typeof paginator.current_page !== 'undefined' && Array.isArray(paginator.data)) {
       return {
-        data: response.data.map(mapUser),
+        data: paginator.data.map(mapUser),
         meta: {
-          current_page: response.current_page,
-          last_page: response.last_page,
-          total: response.total
+          current_page: paginator.current_page,
+          last_page: paginator.last_page,
+          total: paginator.total
         },
-        stats: response.stats
+        stats: response.stats || paginator.stats
       }
     }
 
-    const userList = Array.isArray(response) ? response : (response?.data || response?.users || [])
+    const userList = Array.isArray(paginator) ? paginator : (paginator?.data || paginator?.users || [])
     if (Array.isArray(userList)) {
       return { data: userList.map(mapUser), meta: null, stats: response?.stats || null }
     }
@@ -130,6 +134,7 @@ export class AdminService {
       progress: p.progress || 0,
       startDate: p.startDate || p.start_date,
       endDate: p.endDate || p.end_date,
+      enrollmentDeadline: p.enrollmentDeadline || p.enrollment_deadline,
       sector: p.sector,
       duration: p.duration,
       investmentAmount: p.investmentAmount || p.investment_amount,
@@ -166,7 +171,7 @@ export class AdminService {
       endDate: data.endDate,
       sector: data.sector,
       duration: data.duration,
-      deadline: data.deadline,
+      enrollment_deadline: data.enrollmentDeadline,
       investmentAmount: data.investmentAmount,
       benefits: data.benefits,
       thresholds: data.thresholds
@@ -186,7 +191,7 @@ export class AdminService {
       endDate: data.endDate,
       sector: data.sector,
       duration: data.duration,
-      deadline: data.deadline,
+      enrollment_deadline: data.enrollmentDeadline,
       investmentAmount: data.investmentAmount,
       benefits: data.benefits,
       thresholds: data.thresholds
@@ -491,6 +496,10 @@ export class AdminService {
 
   async deleteTemplate(id: number | string) {
     return await this.repo.deleteTemplate(id)
+  }
+
+  async duplicateTemplate(id: number | string, data?: any) {
+    return await this.repo.duplicateTemplate(id, data)
   }
 }
 

@@ -2,17 +2,17 @@
     <div>
 
         <!-- ─── Hero ─────────────────────────────────────────────────── -->
-        <section class="bg-gray-50/60 pt-32 pb-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section class="bg-gray-50/60 pt-20 pb-12">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <span
-                    class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-[11px] font-semibold mb-6 tracking-wide">
+                    class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-[11px] font-semibold mb-4 tracking-wide">
                     Investment Programs
                 </span>
                 <h1
-                    class="text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-6 max-w-3xl">
+                    class="text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900 leading-[1.15] mb-4 max-w-2xl">
                     Accelerate Your Growth<br class="hidden lg:block" /> with Our Programs
                 </h1>
-                <p class="text-gray-500 text-lg leading-relaxed max-w-2xl">
+                <p class="text-gray-500 text-sm leading-relaxed max-w-xl">
                     Join curated investment programs designed to prepare your business for funding success. Each program
                     offers tailored support, mentorship, and investor access.
                 </p>
@@ -20,8 +20,8 @@
         </section>
 
         <!-- ─── Programs Grid ─────────────────────────────────────────── -->
-        <section class="py-20 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section class="py-12 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 <!-- Loading -->
                 <div v-if="pending" class="flex flex-col items-center justify-center py-32">
@@ -30,153 +30,134 @@
                 </div>
 
                 <!-- Grid -->
-                <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     <div v-for="program in programs" :key="program.id"
-                        class="relative flex flex-col bg-white border border-gray-100 rounded-2xl shadow-sm transition-all duration-300 group hover:shadow-xl hover:border-teal-100">
+                        class="relative flex flex-col bg-white border border-gray-100 rounded-xl shadow-sm transition-all duration-300 group hover:shadow-lg hover:border-teal-100">
 
-                        <!-- Clickable top area: navigates to detail page -->
-                        <NuxtLink :to="program.slug ? `/programs/${program.slug}` : '#'"
-                            class="flex flex-col p-8 pb-4 cursor-pointer">
+                        <!-- Clickable top area -->
+                        <NuxtLink :to="program.slug ? `/programs/${program.slug}` : '#'" class="flex flex-col p-5 pb-3 flex-1 cursor-pointer">
 
-                            <!-- Status badge -->
-                            <span :class="[
-                                'absolute top-6 right-6 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest',
-                                program.isComingSoon
-                                    ? 'bg-amber-50 text-amber-600 border border-amber-100'
-                                    : program.isFinished
-                                        ? 'bg-gray-100 text-gray-400'
-                                        : 'bg-teal-50 text-teal-700'
-                            ]">
-                                {{ program.isComingSoon ? 'Coming Soon' : program.isFinished ? 'Ended' : program.status
-                                }}
-                            </span>
-
-                            <!-- Icon -->
-                            <div
-                                class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center mb-6 group-hover:bg-teal-100 group-hover:scale-110 transition-all">
-                                <component :is="getIcon(program.name)" class="w-6 h-6 text-teal-600" />
+                            <!-- Header row: icon + badge -->
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-teal-50 flex items-center justify-center group-hover:bg-teal-100 group-hover:scale-105 transition-all">
+                                    <component :is="getIcon(program.name)" class="w-5 h-5 text-teal-600" />
+                                </div>
+                                <span :class="[
+                                    'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide',
+                                    program.isComingSoon ? 'bg-amber-50 text-amber-600 border border-amber-100'
+                                    : program.isFinished ? 'bg-gray-100 text-gray-400'
+                                    : 'bg-teal-50 text-teal-700'
+                                ]">
+                                    {{ program.isComingSoon ? 'Coming Soon' : program.isFinished ? 'Ended' : program.status }}
+                                </span>
                             </div>
 
                             <!-- Name & description -->
-                            <h3
-                                class="text-lg font-bold text-gray-900 mb-2 tracking-tight group-hover:text-teal-600 transition-colors leading-snug">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1.5 tracking-tight group-hover:text-teal-600 transition-colors leading-snug">
                                 {{ program.name }}
                             </h3>
-                            <p class="text-gray-500 text-sm leading-relaxed mb-6 line-clamp-2">{{ program.description }}
-                            </p>
+                            <p class="text-gray-500 text-xs leading-relaxed mb-4 line-clamp-2">{{ program.description }}</p>
 
-                            <!-- Meta -->
-                            <div class="space-y-2.5 mb-6">
-                                <div class="flex items-center gap-2.5 text-sm text-gray-500">
-                                    <GlobeAltIcon class="w-4 h-4 text-gray-400 shrink-0" />
-                                    {{ program.sector }}
+                            <!-- Meta rows -->
+                            <div class="space-y-1.5 text-xs text-gray-500 mb-4">
+                                <div class="flex items-center gap-2" v-if="program.sector">
+                                    <GlobeAltIcon class="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                                    <span>{{ program.sector }}</span>
                                 </div>
-                                <div class="flex items-center gap-2.5 text-sm text-gray-500">
-                                    <ClockIcon class="w-4 h-4 text-gray-400 shrink-0" />
-                                    {{ program.duration }}
+                                <div class="flex items-center gap-2" v-if="program.duration">
+                                    <ClockIcon class="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                                    <span>{{ program.duration }}</span>
                                 </div>
-                                <div class="flex flex-col gap-2 mt-2 pt-2 border-t border-gray-50">
-                                    <div class="flex items-center gap-2.5 text-xs text-gray-500">
-                                        <ClockIcon class="w-4 h-4 text-teal-400 shrink-0" />
-                                        <span
-                                            class="font-medium uppercase text-[10px] tracking-wider text-teal-600">Registration:</span>
-                                        <span class="text-gray-700 font-bold tracking-tight">{{
-                                            formatDate(program.startDate) }} → {{ formatDate(program.enrollmentDeadline
-                                            || program.endDate) }}</span>
-                                    </div>
-                                    <div class="flex items-center gap-2.5 text-xs text-gray-500">
-                                        <CalendarIcon class="w-4 h-4 text-indigo-400 shrink-0" />
-                                        <span
-                                            class="font-medium uppercase text-[10px] tracking-wider text-indigo-600">Duration:</span>
-                                        <span class="text-gray-700 font-bold tracking-tight">{{
-                                            formatDate(program.startDate) }} → {{ formatDate(program.endDate) }}</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2.5 text-sm text-gray-500">
-                                    <CurrencyDollarIcon class="w-4 h-4 text-gray-400 shrink-0" />
-                                    {{ program.investmentAmount }}
+                                <div class="flex items-center gap-2" v-if="program.investmentAmount">
+                                    <CurrencyDollarIcon class="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                                    <span>{{ program.investmentAmount }}</span>
                                 </div>
                             </div>
 
-                            <!-- Benefits -->
-                            <div class="flex flex-wrap gap-1.5 flex-grow">
-                                <span v-for="benefit in program.benefits.slice(0, 3)" :key="benefit"
-                                    class="px-2.5 py-1 bg-gray-50 text-gray-600 text-[11px] font-medium rounded-full group-hover:bg-teal-50 group-hover:text-teal-700 transition-colors">
+                            <!-- Dates block -->
+                            <div class="text-[10px] rounded-lg bg-gray-50 border border-gray-100 px-3 py-2 space-y-1 mb-4">
+                                <div class="flex items-center gap-1.5">
+                                    <ClockIcon class="w-3 h-3 text-teal-500 shrink-0" />
+                                    <span class="font-semibold text-teal-600 uppercase tracking-wide">Register:</span>
+                                    <span class="text-gray-600 font-medium">{{ formatDate(program.startDate) }} → {{ formatDate(program.enrollmentDeadline || program.endDate) }}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <CalendarIcon class="w-3 h-3 text-indigo-400 shrink-0" />
+                                    <span class="font-semibold text-indigo-600 uppercase tracking-wide">Program:</span>
+                                    <span class="text-gray-600 font-medium">{{ formatDate(program.startDate) }} → {{ formatDate(program.endDate) }}</span>
+                                </div>
+                            </div>
+
+                            <!-- Benefits tags -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <span v-for="benefit in (program.benefits || []).slice(0, 3)" :key="benefit"
+                                    class="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-medium rounded-full group-hover:bg-teal-50 group-hover:text-teal-700 transition-colors">
                                     {{ benefit }}
                                 </span>
-                                <span v-if="program.benefits.length > 3"
-                                    class="px-2.5 py-1 bg-gray-50 text-gray-400 text-[11px] font-medium rounded-full">
+                                <span v-if="program.benefits && program.benefits.length > 3"
+                                    class="px-2 py-0.5 bg-gray-100 text-gray-400 text-[10px] font-medium rounded-full">
                                     +{{ program.benefits.length - 3 }} more
                                 </span>
                             </div>
-
                         </NuxtLink>
-                        <!-- ↑ NuxtLink ends here — buttons below are NOT inside the link -->
 
-                        <!-- CTA row — standalone, never inside NuxtLink -->
-                        <div class="px-8 pb-8 pt-4">
+                        <!-- Action buttons -->
+                        <div class="px-5 pb-5 pt-3 border-t border-gray-50">
 
                             <!-- Coming Soon -->
                             <div v-if="program.isComingSoon"
-                                class="w-full py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-50 text-amber-500 border border-amber-100 cursor-not-allowed">
-                                <ClockIcon class="w-4 h-4" />
+                                class="w-full py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-2 bg-amber-50 text-amber-500 border border-amber-100 cursor-not-allowed">
+                                <ClockIcon class="w-3.5 h-3.5" />
                                 Starts {{ formatDate(program.startDate) }}
                             </div>
 
                             <!-- Program Ended -->
                             <div v-else-if="program.isFinished"
-                                class="w-full py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-gray-100 text-gray-400 cursor-not-allowed">
+                                class="w-full py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-2 bg-gray-100 text-gray-400 cursor-not-allowed">
                                 Program Ended
                             </div>
 
                             <!-- Program is LIVE -->
-                            <div v-else class="flex gap-2.5">
-
-                                <!-- View Details — navigates to detail page -->
+                            <div v-else class="flex gap-2">
                                 <NuxtLink :to="program.slug ? `/programs/${program.slug}` : '#'"
-                                    class="flex-1 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-gray-50 text-gray-700 hover:bg-teal-50 hover:text-teal-700 border border-gray-200 hover:border-teal-200 transition-all">
+                                    class="flex-1 py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 bg-gray-50 text-gray-700 hover:bg-teal-50 hover:text-teal-700 border border-gray-200 hover:border-teal-200 transition-all">
                                     View Details
                                 </NuxtLink>
 
-                                <!-- Guest: redirect to login -->
                                 <button v-if="!auth.isAuthenticated"
                                     @click="$router.push({ path: '/login', query: { redirect: `/programs/${program.slug}` } })"
-                                    class="flex-1 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-teal-600 text-white hover:bg-teal-700 shadow-md shadow-teal-600/15 transition-all">
-                                    <ArrowRightIcon class="w-4 h-4" />
+                                    class="flex-1 py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 bg-teal-600 text-white hover:bg-teal-700 shadow-sm transition-all">
+                                    <ArrowRightIcon class="w-3.5 h-3.5" />
                                     Apply Now
                                 </button>
 
-                                <!-- SME: Apply or Enrolled -->
                                 <button v-else-if="auth.user?.role === 'SME'"
                                     @click="checkEnrolled(program) ? null : handleApply(program)"
                                     :disabled="checkEnrolled(program) || isApplying" :class="[
-                                        'flex-1 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all',
+                                        'flex-1 py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 transition-all',
                                         checkEnrolled(program)
                                             ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
-                                            : 'bg-teal-600 text-white hover:bg-teal-700 shadow-md shadow-teal-600/15'
+                                            : 'bg-teal-600 text-white hover:bg-teal-700 shadow-sm'
                                     ]">
-                                    <CheckCircleIcon v-if="checkEnrolled(program)" class="w-4 h-4" />
-                                    <ArrowRightIcon v-else class="w-4 h-4" />
+                                    <CheckCircleIcon v-if="checkEnrolled(program)" class="w-3.5 h-3.5" />
+                                    <ArrowRightIcon v-else class="w-3.5 h-3.5" />
                                     {{ checkEnrolled(program) ? 'Enrolled' : isApplying ? 'Applying...' : 'Apply Now' }}
                                 </button>
 
-                                <!-- Investor: Enroll or Joined -->
                                 <button v-else-if="auth.user?.role === 'INVESTOR'"
                                     @click="checkEnrolled(program) ? null : handleApply(program)"
                                     :disabled="checkEnrolled(program) || isApplying" :class="[
-                                        'flex-1 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all',
+                                        'flex-1 py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1.5 transition-all',
                                         checkEnrolled(program)
                                             ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
-                                            : 'bg-teal-600 text-white hover:bg-teal-700 shadow-md shadow-teal-600/15'
+                                            : 'bg-teal-600 text-white hover:bg-teal-700 shadow-sm'
                                     ]">
-                                    <CheckCircleIcon v-if="checkEnrolled(program)" class="w-4 h-4" />
-                                    <SparklesIcon v-else class="w-4 h-4" />
+                                    <CheckCircleIcon v-if="checkEnrolled(program)" class="w-3.5 h-3.5" />
+                                    <SparklesIcon v-else class="w-3.5 h-3.5" />
                                     {{ checkEnrolled(program) ? 'Joined' : isApplying ? 'Enrolling...' : 'Enroll' }}
                                 </button>
-
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>

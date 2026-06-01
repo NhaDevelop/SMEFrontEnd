@@ -3,9 +3,6 @@ import { authService } from '~/modules/auth/auth.service'
 import type { User } from '~/modules/auth/auth.types'
 import { useDashboardStore } from '~/stores/dashboard.store'
 
-// Module-level refresh lock so concurrent 401s share one refresh attempt
-let _refreshPromise: Promise<boolean> | null = null
-
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: null as User | null,
@@ -14,7 +11,13 @@ export const useAuthStore = defineStore('auth', {
   }),
 
   getters: {
-    isAuthenticated: (state) => !!state.user,
+    isAuthenticated: (state) => {
+      if (state.user) return true
+      if (import.meta.client) {
+        return !!localStorage.getItem('irip_user_data')
+      }
+      return false
+    },
     role: (state) => state.user?.role,
     userRole: (state) => state.user?.role,
     companyInfo: (state) => {
@@ -43,6 +46,21 @@ export const useAuthStore = defineStore('auth', {
 
 
   actions: {
+    /** Instant restore from localStorage — no network (used on refresh). */
+    hydrateFromStorage() {
+      if (this.user) return
+        if (!import.meta.client) return 
+
+      const userData = localStorage.getItem('irip_user_data')
+      if (!userData) return
+
+      try {
+        this.user = JSON.parse(userData) as User
+      } catch {
+        this.user = null
+      }
+    },
+
     async login(credentials: any) {
       this.loading = true
       this.error = null
@@ -57,7 +75,7 @@ export const useAuthStore = defineStore('auth', {
         if (typeof localStorage !== 'undefined') {
           localStorage.setItem('irip_access_token', token)
           // Store TTL so plugins/auth.ts can schedule proactive refresh
-          if (response.expires_in) {
+          if (response.expires_in != null) {
             localStorage.setItem('irip_token_expires_in', String(response.expires_in))
           }
         }
@@ -112,8 +130,10 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
-    async fetchUser() {
-      this.loading = true
+    async fetchUser(options?: { silent?: boolean }) {
+      if (!options?.silent) {
+        this.loading = true
+      }
       try {
         const user = await authService.getCurrentUser()
         if (user) {
@@ -123,9 +143,13 @@ export const useAuthStore = defineStore('auth', {
           }
         }
       } catch (e) {
-        this.user = null
+        if (!options?.silent) {
+          this.user = null
+        }
       } finally {
-        this.loading = false
+        if (!options?.silent) {
+          this.loading = false
+        }
       }
     },
 
@@ -187,55 +211,8 @@ export const useAuthStore = defineStore('auth', {
     },
 
     async restoreSession() {
-      const userData = typeof localStorage !== 'undefined' ? localStorage.getItem('irip_user_data') : null
-      if (userData) {
-        try {
-          this.user = JSON.parse(userData)
-        } catch {
-          this.user = null
-        }
-      }
-      await this.fetchUser()
-    },
-
-    /**
-     * Attempts to silently refresh the JWT using the current token.
-     * Returns true if a new token was obtained, false otherwise.
-     * Uses a module-level promise lock so concurrent 401s share one refresh.
-     */
-    async refreshToken(): Promise<boolean> {
-      if (_refreshPromise) return _refreshPromise
-
-      _refreshPromise = (async () => {
-        const tokenCookie = useCookie('irip_access_token')
-        const currentToken = tokenCookie.value
-          ?? (typeof localStorage !== 'undefined' ? localStorage.getItem('irip_access_token') : null)
-
-        if (!currentToken) return false
-
-        try {
-          const response = await authService.refreshToken(currentToken)
-          const newToken = response.access_token
-          if (!newToken) return false
-
-          // Persist the new token — cookie max-age aligns with 7-day session
-          const cookie = useCookie('irip_access_token', { maxAge: 60 * 60 * 24 * 7 })
-          cookie.value = newToken
-          if (typeof localStorage !== 'undefined') {
-            localStorage.setItem('irip_access_token', newToken)
-          }
-
-          console.info('[Auth] Token silently refreshed.')
-          return true
-        } catch (e) {
-          console.warn('[Auth] Token refresh failed — session ended.', e)
-          return false
-        } finally {
-          _refreshPromise = null
-        }
-      })()
-
-      return _refreshPromise
+      this.hydrateFromStorage()
+      await this.fetchUser({ silent: true })
     }
   }
 })

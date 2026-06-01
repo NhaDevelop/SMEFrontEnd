@@ -8,8 +8,8 @@
       <!-- Header -->
       <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-bold text-gray-900">Create New Template</h3>
-          <p class="text-sm text-gray-500 mt-0.5">Start a new assessment configuration</p>
+          <h3 class="text-lg font-bold text-gray-900">{{ isEditing ? 'Edit Template' : 'Create New Template' }}</h3>
+          <p class="text-sm text-gray-500 mt-0.5">{{ isEditing ? 'Update assessment configuration details' : 'Start a new assessment configuration' }}</p>
         </div>
         <button @click="$emit('cancel')" class="text-gray-400 hover:text-gray-600 transition-colors">
           <XMarkIcon class="w-5 h-5" />
@@ -70,8 +70,8 @@
             class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-shadow resize-none"></textarea>
         </div>
 
-        <!-- Clone From -->
-        <div class="space-y-1.5 bg-gray-50 p-4 rounded-lg border border-gray-100">
+        <!-- Clone From (Only when creating) -->
+        <div v-if="!isEditing" class="space-y-1.5 bg-gray-50 p-4 rounded-lg border border-gray-100">
           <label class="block text-sm font-medium text-gray-700 mb-2">Clone Existing (Optional)</label>
           <select v-model="form.cloneFrom"
             class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-shadow text-gray-700 bg-white">
@@ -89,8 +89,9 @@
           </button>
           <button type="submit"
             class="px-6 py-2 bg-cyan-600 text-white rounded-lg font-medium hover:bg-cyan-700 transition-colors flex items-center gap-2">
-            <PlusIcon class="w-4 h-4" />
-            Create Template
+            <PlusIcon v-if="!isEditing" class="w-4 h-4" />
+            <PencilSquareIcon v-else class="w-4 h-4" />
+            {{ isEditing ? 'Save Changes' : 'Create Template' }}
           </button>
         </div>
       </form>
@@ -100,8 +101,12 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { XMarkIcon, PlusIcon } from '@heroicons/vue/24/outline'
+import { XMarkIcon, PlusIcon, PencilSquareIcon } from '@heroicons/vue/24/outline'
 import { useAdminStore } from '~/stores/admin.store'
+
+const props = defineProps<{
+    editTemplate?: any
+}>()
 
 const emit = defineEmits(['cancel', 'save'])
 const adminStore = useAdminStore()
@@ -119,12 +124,14 @@ onMounted(async () => {
   }
 })
 
+const isEditing = computed(() => !!props.editTemplate)
+
 const form = ref({
-  name: '',
-  version: '1.0',
-  industry: 'General',
-  status: 'Draft',
-  description: '',
+  name: props.editTemplate?.name || '',
+  version: props.editTemplate?.version || '1.0',
+  industry: props.editTemplate?.industry || 'General',
+  status: props.editTemplate?.status || 'Draft',
+  description: props.editTemplate?.description || '',
   cloneFrom: ''
 })
 

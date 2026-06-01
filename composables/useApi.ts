@@ -44,7 +44,7 @@ export const useApi = () => {
         process.client && 
         response._data?.message && 
         response._data?.success === true &&
-        options.method && options.method.toUpperCase() !== 'GET' &&
+        options.method && options.method.toUpperCase() !== 'GET' && 
         !(options as any).noToast
       ) {
         const { success } = useToast()
@@ -78,46 +78,11 @@ export const useApi = () => {
         headers: options.headers,
       })
 
-      // ── Auto-refresh on 401 ──────────────────────────────────────────────
-      // Skip for login/refresh endpoints to prevent infinite loops
+      // Skip for login endpoints to prevent infinite loops
       const isAuthEndpoint = reqUrl.includes('/auth/login') || reqUrl.includes('/auth/refresh')
 
       if (response.status === 401 && !isAuthEndpoint && process.client) {
-        console.warn('[useApi] 401 received — attempting silent token refresh...')
-
-        const { useAuthStore } = await import('~/stores/auth.store')
-        const authStore = useAuthStore()
-        const refreshed = await authStore.refreshToken()
-
-        if (refreshed) {
-          // Retry the original request with the new token
-          const newToken = useCookie('irip_access_token').value
-            ?? (typeof localStorage !== 'undefined' ? localStorage.getItem('irip_access_token') : null)
-
-          console.info('[useApi] Refresh succeeded — retrying original request.')
-
-          // Re-issue with updated Authorization header
-          try {
-            const retryHeaders: Record<string, string> = {
-              'Accept': 'application/json',
-              ...(newToken ? { 'Authorization': `Bearer ${newToken}` } : {})
-            }
-            type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'CONNECT' | 'TRACE'
-            const retried = await $fetch(request as string, {
-              ...options,
-              method: (options.method?.toUpperCase() ?? 'GET') as HttpMethod,
-              headers: retryHeaders,
-            })
-            // Overwrite the failed response data with the successful retry
-            response._data = retried
-            return
-          } catch (retryErr) {
-            console.error('[useApi] Retry after refresh also failed.', retryErr)
-          }
-        }
-
-        // Refresh failed — clear session and redirect
-        console.warn('[useApi] Refresh failed — clearing session and redirecting to login.')
+        console.warn('[useApi] 401 received — clearing session and redirecting to login.')
         const cookie = useCookie('irip_access_token')
         cookie.value = null
         if (typeof localStorage !== 'undefined') {
